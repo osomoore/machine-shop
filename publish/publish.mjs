@@ -32,6 +32,7 @@ for (const f of files) {
 if (size > 100e6) fail(`${Math.round(size / 1e6)} MB is too much`);
 
 if (game) {
+  const commit = process.env.GITHUB_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' });
   const pkg = fs.existsSync('package.json') ? JSON.parse(fs.readFileSync('package.json', 'utf8')) : {};
   // Licences of everything that is bundled, unless the build brings its own list
   const list = path.join(built, 'THIRD-PARTY-LICENSES.txt'), parts = Object.keys(pkg.dependencies ?? {}).filter((d) => !d.startsWith('@types/'));
@@ -44,7 +45,7 @@ if (game) {
     if (!/<head[^>]*>/i.test(html)) fail(`${path.relative(built, f)} has no head`);
     fs.writeFileSync(f, html.replace(/<head[^>]*>/i, (head) => `${head}\n<script src="${up}pad.js" data-game="${game}"></script>`));
   }
-  fs.writeFileSync(path.join(built, 'build.json'), JSON.stringify({ version: (VERSION || pkg.version || '').replace(/^v/, ''), date: new Date().toISOString().slice(0, 10), build: hash.digest('hex').slice(0, 12) }));
+  fs.writeFileSync(path.join(built, 'build.json'), JSON.stringify({ version: (VERSION || pkg.version || '').replace(/^v/, ''), commit: commit.slice(0, 7), time: new Date().toISOString().slice(0, 19) + 'Z', build: hash.digest('hex').slice(0, 12) }));
 }
 
 /** Replaces this game, or everything except the games, and leaves the rest of the site alone. */

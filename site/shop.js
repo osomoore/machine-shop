@@ -4,11 +4,13 @@
   document.documentElement.classList.toggle('tv', tv);
   if (tv) for (const s of document.querySelectorAll('[data-tv]')) s.textContent = s.dataset.tv;
 
-  // Links carry the build, so nobody gets an old game out of a cache.
+  // Every card says which commit is online and when it was published. Links carry the build, so nobody gets an old game out of a cache.
+  for (const c of cards) { const s = document.createElement('small'); s.className = 'build'; s.textContent = '\u00a0'; c.querySelector('.plate').append(s); }
+  const when = (t) => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   for (const id of new Set(cards.map((c) => c.dataset.game))) {
     fetch(`games/${id}/build.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
       if (!b) return;
-      for (const c of cards) if (c.dataset.game === id) { c.href = `${c.getAttribute('href').split('?')[0]}?v=${b.build}`; c.title = `Version ${b.version}, ${b.date}`; }
+      for (const c of cards) if (c.dataset.game === id) { c.href = `${c.getAttribute('href').split('?')[0]}?v=${b.build}`; c.title = `Version ${b.version}`; if (b.commit) c.querySelector('.build').textContent = `${b.commit}, ${when(b.time)}`; }
     }).catch(() => {});
   }
 

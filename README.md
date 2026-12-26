@@ -21,6 +21,7 @@ Each game has its own workflow. It builds the game and ends with:
 ```
 
 - `MACHINE_SHOP_KEY` is the private half of a deploy key of this repository with write access. Every game has its own.
+- Each card shows the commit and the time of the build that is online (`games/<name>/build.json`).
 - The build is refused if it contains source maps, keys, mail addresses or paths from a PC.
 - The site is the branch `gh-pages`. It is always a single commit, so old builds do not pile up.
 - A new game also needs a card in `site/index.html`, a 640 by 360 picture in `site/img/`, and an entry in `GAMES` in `site/pad.js` if it is made for a mouse.
