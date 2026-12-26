@@ -1,0 +1,20 @@
+name: Publish the start page
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'publish/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./publish
+        with:
+          from: site
+          key: ${{ secrets.MACHINE_SHOP_KEY }}

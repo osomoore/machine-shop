@@ -1,0 +1,13 @@
+name: Publish to Machine Shop
+description: Puts the finished build of one game, and nothing else from its repository, on the public Machine Shop site.
+inputs:
+  game: { description: 'Folder under games/. Leave out to publish the start page itself.', default: '' }
+  from: { description: 'Built folder, or one HTML file that becomes index.html', required: true }
+  version: { description: 'Shown on the start page', default: '' }
+  key: { description: 'Private half of a deploy key with write access to the site repository', required: true }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { SITE_KEY: '${{ inputs.key }}', GAME: '${{ inputs.game }}', FROM: '${{ inputs.from }}', VERSION: '${{ inputs.version }}', SCRIPT: '${{ github.action_path }}/publish.mjs' }
+      run: node "$SCRIPT"
