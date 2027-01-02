@@ -17,6 +17,7 @@
     'one-must-rise': {},
     engines: { pointer: () => true, right: 'orbit', keys: { 4: 'ArrowLeft', 5: 'ArrowRight', 9: 'Escape' }, hint: 'Right stick turns the engine' },
     delvastation: { pointer: () => true, right: WASD, keys: { 2: 'Tab', 3: 'Space', 4: 'KeyQ', 5: 'KeyE', 9: 'Escape' }, hint: 'Right stick looks around' },
+    'star-oasis': { pointer: () => true, right: 'orbit', keys: { 2: 'KeyR', 9: 'Escape' }, hint: 'Right stick turns the view' },
     'full-metal-physics': {
       pointer: () => !(document.querySelector('#app.mode-fight') && document.getElementById('overlay')?.hidden),
       keys: { 9: 'Escape' }, always: { 9: 'Escape' },
