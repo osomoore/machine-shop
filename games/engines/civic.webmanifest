@@ -1,0 +1,13 @@
+{
+ "name": "Honda Civic D15B7 engine explorer",
+ "short_name": "Civic engine",
+ "start_url": "./civic.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#d6d4cf",
+ "theme_color": "#f2f0eb",
+ "icons": [
+  { "src": "./civic-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+  { "src": "./civic-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+ ]
+}
